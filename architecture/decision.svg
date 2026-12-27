@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" fill="#123838" role="img" aria-label="For a valid request, grant the first company and repeat visits. Deny competitors. Log each decision.">
+<rect width="660" height="260" rx="16" fill="#eef3ef"/>
+<path d="M330 48V72H118V99M330 72V99M330 72H542V99M118 168V192H542V168M330 168V212" fill="none" stroke="#63958a" stroke-width="2"/>
+<rect x="180" y="10" width="300" height="42" rx="10" fill="#103737"/><text x="330" y="37" fill="white">Check this consultant’s history</text>
+<rect x="20" y="99" width="196" height="69" rx="11" fill="#c5eed2"/><rect x="232" y="99" width="196" height="69" rx="11" fill="#c5eed2"/><rect x="444" y="99" width="196" height="69" rx="11" fill="#ffdbd2"/>
+<text x="118" y="125">No history</text><text x="330" y="125">Same company</text><text x="542" y="125">Competitor</text>
+<g font-weight="bold"><text x="118" y="150">Grant and save</text><text x="330" y="150">Grant again</text><text x="542" y="150" fill="#842e20">Deny</text></g>
+<rect x="180" y="210" width="300" height="42" rx="10" fill="white"/><text x="330" y="237">Record the decision in the log</text></svg>

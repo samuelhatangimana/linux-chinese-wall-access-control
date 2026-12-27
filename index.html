@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who can read the file? | Samuel Hatangimana</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#133837;background:#f7f7f1;margin:auto;max-width:990px;padding:4vw}small{font: bold 13px monospace;color:#076752;letter-spacing:1px}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.055em;line-height:1.06;margin:24px 0}p{max-width:680px}section{background:white;border-radius:20px;padding:clamp(16px,3vw,32px);margin:26px 0;border:1px solid #d4dfda}h2{letter-spacing:-.04em;line-height:1.15;margin:4px 0 16px}form,header{display:flex;gap:12px;flex-wrap:wrap;align-items:end}header{justify-content:space-between;align-items:center}label{flex:1 1 155px;font-weight:600;font-size:15px}select,button{padding:12px;border:1px solid #abbeb7;background:white;color:inherit;border-radius:9px;font:inherit;cursor:pointer;min-height:48px}select{display:block;width:100%;margin-top:6px}button[type=submit]{background:#103737;color:#ceffae;font-weight:600}aside{padding:18px;margin:20px 0;border-radius:10px;background:#edf2ef}aside[data-state=DENIED]{background:#ffe2da;color:#792d20}aside[data-state=GRANTED]{background:#d7f4dc;color:#105234}ul{display:flex;gap:15px;flex-wrap:wrap;list-style:none;padding:0}li{font-size:15px;border-bottom:2px solid #bdd0c9}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td,th{padding:10px 12px;border-bottom:1px solid #dde6e0;white-space:nowrap}summary{cursor:pointer;font-weight:bold}svg{width:100%;min-width:490px;display:block}div{overflow:auto}a{color:#076752}footer{padding-bottom:30px}
+
+body{max-width:1110px;padding:32px 5%;margin:auto}header a{font-weight:600;text-decoration:none}h1{font-size:clamp(38px,6vw,68px)}.intro{max-width:730px;font-size:18px}.panel{background:#10353a;color:white;border:0}.panel small{color:#c5f69c}.panel select{background:#fff;color:#10353a}.panel button[type=submit]{background:#c5f69c;color:#10353a;border:0}.panel form{margin-top:20px}.panel aside{color:#133837}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df9922;outline-offset:4px}.tour{padding:15px 0 0;border-top:1px solid #618080;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tour button{background:transparent;color:#c5f69c;border:1px solid #88aba1}.tour span{flex:1 1 210px;font-size:15px}.tour strong{color:#c5f69c}ul{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 18px;gap:9px}li{background:#21494b;border-radius:10px;border:none;padding:10px 14px;color:#ceede8}li b{display:block;color:white;font-size:17px}td:last-child{font-weight:bold}td[data-ok=true]{color:#076546}td[data-ok=false]{color:#982e23}.records{max-height:300px}#reset{font-size:15px;min-height:40px;padding:6px 12px}h2{margin-top:8px}summary{padding:10px 0}details+details{border-top:1px solid #d4dfda}#empty{background:#f5f7f3;padding:12px;max-width:none}.muted{font-size:15px;color:#446460}.panel h2{font-size:30px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.compare div{background:#eef3ef;padding:16px;border-radius:10px}.compare p{margin:6px 0 0}.panel p{margin:4px 0 12px}table{font-variant-numeric:tabular-nums}button,select{font-size:16px}aside{overflow-wrap:anywhere}
+@media(max-width:620px){body{padding:20px 4%}section{margin:16px 0}ul,.compare{grid-template-columns:1fr}li b{display:inline;margin-right:12px}li{padding:7px 12px}.panel button,form label{flex:1 1 100%}header{align-items:center}h2,.panel h2{font-size:23px}th,td{padding:8px 6px;font-size:13px}.tour{gap:6px}small{letter-spacing:.5px}}
+</style>
+<header><small>SAMUEL HATANGIMANA · SECURITY LAB 02</small><a href="https://samuelrw.github.io/">Portfolio ↗</a></header>
+<h1>Who can read the file?</h1>
+<p>I used the Chinese Wall security model to prevent a consultant from reading files belonging to competing companies. Each consultant has a separate history. In this lab, all three companies are competitors.</p>
+<section class="panel"><small>01 &nbsp; / &nbsp; INTERACTIVE DEMO</small><h2>Choose a consultant and a company</h2><p>Try a request yourself or follow the guided example below.</p><form><label>Consultant<select id="user"><option>Alice</option><option>Bob</option><option>Charlie</option><option>unknownuser</option></select></label><label>Company<select id="company"><option>Coca-Cola</option><option>Pepsi</option><option>Red Bull</option></select></label><button type="submit">Request access →</button></form>
+<aside role="status">Waiting for the first request.</aside><ul aria-label="Saved choices"></ul>
+<div class="tour"><button type="button" id="step">Start guided example</button><span id="hint">Eight requests based on the lab. Starting the example clears the demo history.</span></div></section>
+<section><small>02 &nbsp; / &nbsp; BROWSER ONLY</small><header><h2>Simulated audit log</h2><button type="button" id="reset">Reset demo</button></header>
+<p class="muted">Newest request first. This demo does not change Linux permissions. Refreshing or resetting clears the session.</p><p id="empty">No requests yet.</p><div class="records" tabindex="0" aria-label="Request history"><table hidden><thead><tr><th>Time</th><th>Consultant</th><th>Company</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+<details><summary>How a valid request is decided</summary><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" fill="#123838" role="img" aria-label="For a valid request, grant the first company and repeat visits. Deny competitors. Log each decision.">
+<rect width="660" height="260" rx="16" fill="#eef3ef"/>
+<path d="M330 48V72H118V99M330 72V99M330 72H542V99M118 168V192H542V168M330 168V212" fill="none" stroke="#63958a" stroke-width="2"/>
+<rect x="180" y="10" width="300" height="42" rx="10" fill="#103737"/><text x="330" y="37" fill="white">Check this consultant’s history</text>
+<rect x="20" y="99" width="196" height="69" rx="11" fill="#c5eed2"/><rect x="232" y="99" width="196" height="69" rx="11" fill="#c5eed2"/><rect x="444" y="99" width="196" height="69" rx="11" fill="#ffdbd2"/>
+<text x="118" y="125">No history</text><text x="330" y="125">Same company</text><text x="542" y="125">Competitor</text>
+<g font-weight="bold"><text x="118" y="150">Grant and save</text><text x="330" y="150">Grant again</text><text x="542" y="150" fill="#842e20">Deny</text></g>
+<rect x="180" y="210" width="300" height="42" rx="10" fill="white"/><text x="330" y="237">Record the decision in the log</text></svg>
+</div></details></section>
+<section><small>03 &nbsp; / &nbsp; ORIGINAL LINUX LAB</small><h2>Could Alice open the file directly?</h2>
+<p>After Alice selected Coca-Cola, the script denied her request for Pepsi. I wanted to see what would happen if she tried opening the file directly. I ran <code>cat</code> with Alice’s permissions. Linux returned <strong>Permission denied</strong>.</p>
+<p>I used an access control list (ACL) to give Alice read access to the file she selected. I also checked whether she could add a line to the audit log. That attempt failed too.</p>
+<div class="compare"><div><small>BASH SCRIPT</small><p>The script checked Alice’s saved choice and denied the request for Pepsi.</p></div><div><small>LINUX FILE SYSTEM</small><p>Even when I skipped the script and tried reading Pepsi’s file directly as Alice, Linux blocked the read.</p></div></div>
+<details><summary>More results and limitations</summary><p>Bob could read Pepsi’s file, but his request for Coca-Cola was denied. Charlie had no previous choice, so he could read Red Bull’s file. The log recorded a denial for an unknown user.</p><p>An administrator could still change the permissions or the history. The script also cannot stop someone from sharing information they have already read.</p></details></section>
+<footer>Samuel Hatangimana · CMU-Africa · Introduction to Information Security</footer>
+<script>function decide(history,user,company){
+ const deny=reason=>({decision:'DENIED',reason});
+ if(!['Alice','Bob','Charlie'].includes(user))return deny('This user is not a registered consultant.');
+ if(!['Coca-Cola','Pepsi','Red Bull'].includes(company))return deny('This company is not in the lab.');
+ const previous=history.get(user);
+ if(previous && previous!==company)return deny(user+' already selected '+previous+'. Both companies belong to the same group of competitors.');
+ history.set(user,company);
+ return {decision:'GRANTED',reason:previous?user+' is returning to the same company.':company+' is now the first choice saved for '+user+'.'};
+}
+if(typeof module!=='undefined')module.exports=decide;
+
+const q=s=>document.querySelector(s), choices=new Map(), results=q('tbody'), statusBox=q('aside');
+const sequence=[['Alice','Coca-Cola'],['Alice','Pepsi'],['Alice','Red Bull'],['Alice','Coca-Cola'],['Bob','Pepsi'],['Bob','Coca-Cola'],['Charlie','Red Bull'],['unknownuser','Pepsi']];
+let cursor=0;
+function display(){
+ q('ul').replaceChildren(...['Alice','Bob','Charlie'].map(u=>{
+  const li=document.createElement('li'),b=document.createElement('b');
+  b.textContent=u;li.append(b,choices.get(u)||'No choice yet');return li;
+ }));
+ q('table').hidden=!results.rows.length;q('#empty').hidden=!!results.rows.length;
+ q('#step').textContent=cursor===0?'Start guided example':cursor===sequence.length?'Replay example':'Next request ('+(cursor+1)+'/8)';
+ q('#hint').textContent=cursor===0?'Eight requests based on the lab. Starting clears the demo history.':cursor===sequence.length?'Complete. Try another request or replay from the beginning.':'Up next: '+sequence[cursor].join(' → ');
+}
+function request(u,c){
+ const r=decide(choices,u,c);
+ statusBox.dataset.state=r.decision;
+ statusBox.textContent=r.decision+' · '+u+' / '+c+' — '+r.reason;
+ const row=results.insertRow(0);
+ for(const x of [new Date().toLocaleTimeString([], {hour12:false}),u,c,r.decision])row.insertCell().textContent=x;
+ row.lastElementChild.dataset.ok=String(r.decision==='GRANTED');
+ q('.records').scrollTop=0;display();
+}
+function reset(){
+ cursor=0;choices.clear();results.replaceChildren();q('form').reset();statusBox.dataset.state='';
+ statusBox.textContent='Waiting for the first request.';display();
+}
+q('form').onsubmit=e=>{e.preventDefault();cursor=0;request(q('#user').value,q('#company').value)};
+q('#reset').onclick=reset;
+q('#step').onclick=()=>{
+ if(!cursor||cursor===sequence.length)reset();
+ const [u,c]=sequence[cursor++];q('#user').value=u;q('#company').value=c;request(u,c);
+};
+display();
+</script></html>
