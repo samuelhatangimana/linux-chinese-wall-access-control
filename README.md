@@ -6,7 +6,7 @@ I tested the Chinese Wall model using three consultants and three competing comp
 
 ![Decision process](architecture/decision.svg)
 
-[Try the live demo](https://samuelrw.github.io/linux-chinese-wall-access-control/) · [My portfolio](https://samuelrw.github.io/)
+[Try the live demo](https://samuelhatangimana.github.io/linux-chinese-wall-access-control/) · [My portfolio](https://samuelhatangimana.github.io/)
 
 ## Try the demo locally
 
